@@ -1,3 +1,7 @@
+// Ember Tide — a dusk fishing day. Entry point: copies the static game and its
+// screenshots to the output directory and writes the dossier the judge reads.
+// The game itself lives in game/ (world.js rules, render.js the painted lake).
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +25,8 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const GAME_TITLE = 'Ember Tide — a dusk fishing day';
+console.log(`${GAME_TITLE}: handing in game/ + screenshots/ -> ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
